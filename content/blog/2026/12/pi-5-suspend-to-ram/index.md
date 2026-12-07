@@ -1,11 +1,8 @@
 ---
-draft: true
-date: '2026-12-07T14:10:28-06:00'
-# lastmod: '2026-12-07T14:10:28-06:00'
-# tags: ['tag_here']
-title: 'Pi 5 Suspend to Ram'
+date: '2026-12-07T14:50:00-06:00'
+tags: ['raspberry pi', 'pi 5', 'efficiency', 'drpd', 'usb-c', 'power']
+title: 'The Raspberry Pi 5 can FINALLY go to sleep'
 slug: 'pi-5-suspend-to-ram'
-# description: 'description_here'
 ---
 {{< figure
   src="pi-5-sleep.jpg"
