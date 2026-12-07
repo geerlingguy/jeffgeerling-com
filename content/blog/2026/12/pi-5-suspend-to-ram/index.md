@@ -90,3 +90,5 @@ But this power draw makes use cases like a solar-powered timelapse camera even e
 ## Conclusion
 
 This is a first step. I think if they can get this working here, maybe they can optimize the _next_ Pi even more, and get USB and Wake on LAN working. Right now the feature is in beta on the Pi 5, and they have [a forum post where you can put your feedback or get help](https://forums.raspberrypi.com/viewtopic.php?p=2394529) if something's not working right.
+
+**Update**: Apparently [Hibernate support](https://forums.raspberrypi.com/viewtopic.php?t=402132) is also planned, where it can write the RAM contents to disk for a much deeper sleep, at the expense of writing a bunch of data to storage each time.
