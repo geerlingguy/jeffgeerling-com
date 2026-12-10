@@ -171,6 +171,7 @@ figure img,
   display: block;
   max-width: min(700px, 100%);
   height: auto;
+  object-fit: contain;
 }
 
 figure a,
