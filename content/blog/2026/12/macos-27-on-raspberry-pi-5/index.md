@@ -48,4 +48,4 @@ Even frontier AI tooling can get sidetracked and 'miss the forest for the trees'
 
 I'm excited to see where macOS on Arm goes, not only for the Pi (just because I enjoy the little SBCs), but also for Ampere, Qualcomm, and other Arm systems that might be able to take macOS places Apple never even knew it could go...
 
-> **Update**: _While I was writing this blog post_, another project was published—[pectin](https://github.com/Cosmo/pectin)—which is even further along for macOS hardware enablement on the Pi 5, CM5, and Pi 500+.
+> **Update**: _While I was writing this blog post_, someone else showed a project (soon to be released) with even more hardware enablement on the Pi 5, CM5, and Pi 500+. I'll link to it once it's public.
