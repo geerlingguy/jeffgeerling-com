@@ -34,8 +34,11 @@ I found this limited edition Pi via [this Reddit post](https://www.reddit.com/r/
   - 107: [DJ Beardsall](https://x.com/Beardy/status/1928476140072542328)
   - 433: [Gregory Fenton - youtube](https://www.youtube.com/watch?v=EiCJsz-Jg2k) (also showed certificate from 505, probably a mixup)
   - 732: [eBay - sold in 2025](https://www.ebay.com/itm/187214010703)
+  - 875: Bo M.
   - 878: [eBay - sold in 2025](https://www.ebay.com/itm/187214007645) (this is now mine)
   - 929: [leepspvideo - youtube](https://blog.jmdawson.co.uk/the-pi-you-couldnt-buy-blue-pi/)
+  - 932: Bo M. - Certificate included in #961's box, not sure where actual Pi is
+  - 961: Bo M.
 
 Leepspsvideo, in his YouTube video, tried comparing the 'Eben' signature against James' certificate, and said it was inconclusive whether the signature was 'real' (meaning signed in pen, not printed).
 
