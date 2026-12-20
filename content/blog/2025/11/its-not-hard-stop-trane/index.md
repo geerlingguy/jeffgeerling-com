@@ -77,6 +77,14 @@ It'd be nice if newer technology were even half as reliable as older, less-effic
 
 How much more efficient is it, really, if you have to throw out the whole thing three times in the same period an old unit would run with minimal maintenance?
 
+## 2026 Update - 3D printable rain hood
+
+Just wanted to post an update. I finally stopped procrastinating and made a 3D printed 'rain hood' for the PCB tray. You just print it and slide it right over the existing tray, for some added protection against drips from above:
+
+{{< figure src="./trane-s9v2-rain-hood-00-installed.jpeg" alt="Trane S9V2 furnace 3D printed rain hood" width="400" height="auto" class="insert-image" >}}
+
+You can find the design files on Printables: [Trane S9V2 Furnace PCB tray rain hood](https://www.printables.com/model/1966946-trane-s9v2-furnace-pcb-tray-rain-hood).
+
 [^oldinstall]: I believe it was 1995. It was in the 90s, at least.
 
 [^efficiency]: Sadly, this modification means the unit is not currently achieving 96% efficiency, since the cover is off, allowing it to draw combustion air in from the basement, and not only from outside.
