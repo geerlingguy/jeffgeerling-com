@@ -1,0 +1,26 @@
+{{- $matches := findRESubmatch `!\[(.*?)\]\((\S+?)\)` .Inner -}}
+{{- if or (not $matches) (ne (len $matches) (strings.Count "![" .Inner)) -}}
+  {{- errorf "carousel: expected a list of ![alt](image.jpg) images: %s" .Position -}}
+{{- end -}}
+{{- $slides := slice -}}
+{{- $maxWidth := 0 -}}
+{{- range $matches -}}
+  {{- $src := index . 2 -}}
+  {{- with $.Page.Resources.Get $src -}}
+    {{- /* Match the 700x500 limit on figure images. */ -}}
+    {{- $width := math.Round (math.Min 700 (div (mul 500.0 .Width) .Height)) -}}
+    {{- $slides = $slides | append (dict "image" . "alt" (index $matches (len $slides) 1) "width" $width) -}}
+    {{- $maxWidth = math.Max $maxWidth $width -}}
+  {{- else -}}
+    {{- errorf "carousel: image %q not found: %s" $src $.Position -}}
+  {{- end -}}
+{{- end -}}
+<div class="carousel" role="group" aria-label="Image carousel" style="max-width: {{ $maxWidth }}px">
+  <div class="carousel-track">
+    {{- range $slides }}
+    <div class="carousel-slide" style="grid-template-columns: minmax(0, {{ .width }}px)">
+      <img src="{{ .image.RelPermalink }}" alt="{{ .alt }}" width="{{ .image.Width }}" height="{{ .image.Height }}">
+    </div>
+    {{- end }}
+  </div>
+</div>

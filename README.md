@@ -18,6 +18,33 @@ Or use the alias `blog` to create a new post (from anywhere on the computer) bas
 blog "My blog post"
 ```
 
+### Embedding an image
+
+To embed a single image from the post's directory, use the `figure` shortcode:
+
+```
+{{< figure
+  src="example-image.jpg"
+  alt="Alt text for the example image"
+  width="700"
+  height="auto"
+  class="insert-image"
+>}}
+```
+
+### Image carousels
+
+To show multiple images in a carousel, list them inside a `carousel` shortcode. Images must be in the post's directory:
+
+```
+{{< carousel >}}
+![Alt text for the first image](first-image.jpg)
+![Alt text for the second image](second-image.jpg)
+{{< /carousel >}}
+```
+
+The alt text also shows as a caption when hovering over the image, cut off after 50 words.
+
 ## Local Development
 
 After Hugo is installed (`brew install hugo`), run:

@@ -190,6 +190,153 @@ figure.insert-image figcaption p {
   margin: 0.25em auto 0;
 }
 
+/* Image carousel */
+.carousel {
+  display: grid;
+  grid-template-columns: 100%;
+  margin: 1em auto;
+}
+
+.carousel-track {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-slide {
+  flex: 0 0 100%;
+  display: grid;
+  justify-content: center;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+.carousel-slide img {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+}
+
+.carousel-caption {
+  grid-area: 1 / 1;
+  align-self: end;
+  z-index: 1;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0 0 var(--border-radius, 5px) var(--border-radius, 5px);
+  background: rgba(0, 0, 0, 0.65);
+  color: #ffffff;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.carousel button {
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.carousel .carousel-arrow {
+  grid-area: 1 / 1;
+  align-self: center;
+  z-index: 1;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0 0.75rem;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.carousel-next {
+  justify-self: end;
+}
+
+.carousel-arrow::before {
+  content: '';
+  display: block;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin: 0 auto;
+  border: solid #ffffff;
+  border-width: 0 0 3px 3px;
+  transform: translateX(15%) rotate(45deg);
+}
+
+.carousel-next::before {
+  transform: translateX(-15%) rotate(-135deg);
+}
+
+.carousel .carousel-arrow:focus-visible {
+  opacity: 1;
+}
+
+.carousel-dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 0.25rem;
+}
+
+/* Whole, even pixel sizes keep the dots perfectly round. */
+.carousel-dot {
+  width: 28px;
+  height: 28px;
+}
+
+.carousel-dot::before {
+  content: '';
+  display: block;
+  width: 10px;
+  height: 10px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.35;
+}
+
+.carousel-dot:hover::before {
+  opacity: 0.6;
+}
+
+.carousel-dot[aria-current="true"]::before {
+  opacity: 1;
+}
+
+/* Touch devices swipe instead of using arrows. */
+@media (hover: hover) {
+  .carousel:hover .carousel-arrow,
+  .carousel:hover .carousel-caption {
+    opacity: 1;
+  }
+}
+
+@media (hover: none) {
+  .carousel .carousel-arrow {
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-track {
+    scroll-behavior: auto;
+  }
+}
+
 .soc:hover,
 .soc:focus {
   background: none;
