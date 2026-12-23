@@ -13,6 +13,12 @@
     © {{ dateFormat "2006" now }} {{ with .Site.Copyright }} {{ . }} {{ end }} | <em>As an Amazon Associate I earn from qualifying purchases.</em>
   </div>
 </footer>
+{{- /* Post summaries on the home page can include a carousel. */ -}}
+{{ if or .IsHome (.HasShortcode "carousel") }}
+{{ with resources.Get "js/carousel.js" | minify | fingerprint }}
+<script defer src="{{ .RelPermalink }}"></script>
+{{ end }}
+{{ end }}
 {{ if not hugo.IsServer }}
 {{ template "_internal/google_analytics.html" . }}
 {{ end }}

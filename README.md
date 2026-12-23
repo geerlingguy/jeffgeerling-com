@@ -18,6 +18,17 @@ Or use the alias `blog` to create a new post (from anywhere on the computer) bas
 blog "My blog post"
 ```
 
+### Image carousel
+
+To show multiple images in a carousel, list them inside a `carousel` shortcode. Images must be in the post's directory:
+
+```
+{{< carousel >}}
+![Alt text for the first image](first-image.jpg)
+![Alt text for the second image](second-image.jpg)
+{{< /carousel >}}
+```
+
 ## Local Development
 
 After Hugo is installed (`brew install hugo`), run:
