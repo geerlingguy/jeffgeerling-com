@@ -271,23 +271,27 @@ figure.insert-image figcaption p {
   margin-top: 0.25rem;
 }
 
+/* Whole, even pixel sizes keep the dots perfectly round. */
 .carousel-dot {
-  width: 1.75rem;
-  height: 1.75rem;
+  width: 28px;
+  height: 28px;
 }
 
 .carousel-dot::before {
   content: '';
   display: block;
-  width: 0.7rem;
-  height: 0.7rem;
+  width: 10px;
+  height: 10px;
   margin: 0 auto;
   border-radius: 50%;
   background: currentColor;
   opacity: 0.35;
 }
 
-.carousel-dot:hover::before,
+.carousel-dot:hover::before {
+  opacity: 0.6;
+}
+
 .carousel-dot[aria-current="true"]::before {
   opacity: 1;
 }

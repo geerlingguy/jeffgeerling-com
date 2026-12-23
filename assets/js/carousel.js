@@ -20,16 +20,16 @@ document.querySelectorAll('.carousel').forEach((carousel) => {
     [...dots.children].forEach((dot, i) => dot.setAttribute('aria-current', i === index));
   };
 
-  // Wraps around at either end.
-  const goTo = (index) => {
+  // Wraps around at either end; 'auto' uses the CSS smooth scroll.
+  const goTo = (index, behavior = 'auto') => {
     setCurrent((index + count) % count);
-    track.scrollTo({ left: current * track.clientWidth });
+    track.scrollTo({ left: current * track.clientWidth, behavior });
   };
 
   const dots = document.createElement('div');
   dots.className = 'carousel-dots';
   for (let i = 0; i < count; i++) {
-    dots.append(button('carousel-dot', `Show image ${i + 1} of ${count}`, () => goTo(i)));
+    dots.append(button('carousel-dot', `Show image ${i + 1} of ${count}`, () => goTo(i, 'instant')));
   }
 
   carousel.append(
