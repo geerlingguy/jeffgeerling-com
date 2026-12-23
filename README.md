@@ -18,7 +18,21 @@ Or use the alias `blog` to create a new post (from anywhere on the computer) bas
 blog "My blog post"
 ```
 
-### Image carousel
+### Embedding an image
+
+To embed a single image from the post's directory, use the `figure` shortcode:
+
+```
+{{< figure
+  src="example-image.jpg"
+  alt="Alt text for the example image"
+  width="700"
+  height="auto"
+  class="insert-image"
+>}}
+```
+
+### Image carousels
 
 To show multiple images in a carousel, list them inside a `carousel` shortcode. Images must be in the post's directory:
 
