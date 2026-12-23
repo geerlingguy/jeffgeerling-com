@@ -29,6 +29,8 @@ To show multiple images in a carousel, list them inside a `carousel` shortcode. 
 {{< /carousel >}}
 ```
 
+The alt text also shows as a caption when hovering over the image, cut off after 50 words.
+
 ## Local Development
 
 After Hugo is installed (`brew install hugo`), run:

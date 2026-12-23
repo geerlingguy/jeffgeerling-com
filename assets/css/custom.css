@@ -211,13 +211,34 @@ figure.insert-image figcaption p {
   display: none;
 }
 
-.carousel-track img {
+.carousel-slide {
   flex: 0 0 100%;
-  min-width: 0;
-  max-height: 500px;
-  object-fit: contain;
+  display: grid;
+  justify-content: center;
   scroll-snap-align: center;
   scroll-snap-stop: always;
+}
+
+.carousel-slide img {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+}
+
+.carousel-caption {
+  grid-area: 1 / 1;
+  align-self: end;
+  z-index: 1;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0 0 var(--border-radius, 5px) var(--border-radius, 5px);
+  background: rgba(0, 0, 0, 0.65);
+  color: #ffffff;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
 }
 
 .carousel button {
@@ -298,7 +319,8 @@ figure.insert-image figcaption p {
 
 /* Touch devices swipe instead of using arrows. */
 @media (hover: hover) {
-  .carousel:hover .carousel-arrow {
+  .carousel:hover .carousel-arrow,
+  .carousel:hover .carousel-caption {
     opacity: 1;
   }
 }

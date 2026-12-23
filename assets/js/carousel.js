@@ -1,5 +1,17 @@
+const maxCaptionWords = 50;
+
 document.querySelectorAll('.carousel').forEach((carousel) => {
   const track = carousel.querySelector('.carousel-track');
+
+  track.querySelectorAll('img[alt]:not([alt=""])').forEach((img) => {
+    const words = img.alt.trim().split(/\s+/);
+    const caption = document.createElement('div');
+    caption.className = 'carousel-caption';
+    caption.setAttribute('aria-hidden', 'true'); // Screen readers already get the alt text.
+    caption.textContent = words.slice(0, maxCaptionWords).join(' ') + (words.length > maxCaptionWords ? '…' : '');
+    img.after(caption);
+  });
+
   const count = track.children.length;
   if (count < 2) return;
 

@@ -7,17 +7,20 @@
 {{- range $matches -}}
   {{- $src := index . 2 -}}
   {{- with $.Page.Resources.Get $src -}}
-    {{- $slides = $slides | append (dict "image" . "alt" (index $matches (len $slides) 1)) -}}
-    {{- /* Match the 700x500 limit on figure images, so arrows sit on the picture. */ -}}
-    {{- $maxWidth = math.Max $maxWidth (math.Min 700 (div (mul 500.0 .Width) .Height)) -}}
+    {{- /* Match the 700x500 limit on figure images. */ -}}
+    {{- $width := math.Round (math.Min 700 (div (mul 500.0 .Width) .Height)) -}}
+    {{- $slides = $slides | append (dict "image" . "alt" (index $matches (len $slides) 1) "width" $width) -}}
+    {{- $maxWidth = math.Max $maxWidth $width -}}
   {{- else -}}
     {{- errorf "carousel: image %q not found: %s" $src $.Position -}}
   {{- end -}}
 {{- end -}}
-<div class="carousel" role="group" aria-label="Image carousel" style="max-width: {{ math.Round $maxWidth }}px">
+<div class="carousel" role="group" aria-label="Image carousel" style="max-width: {{ $maxWidth }}px">
   <div class="carousel-track">
     {{- range $slides }}
-    <img src="{{ .image.RelPermalink }}" alt="{{ .alt }}" width="{{ .image.Width }}" height="{{ .image.Height }}">
+    <div class="carousel-slide" style="grid-template-columns: minmax(0, {{ .width }}px)">
+      <img src="{{ .image.RelPermalink }}" alt="{{ .alt }}" width="{{ .image.Width }}" height="{{ .image.Height }}">
+    </div>
     {{- end }}
   </div>
 </div>
