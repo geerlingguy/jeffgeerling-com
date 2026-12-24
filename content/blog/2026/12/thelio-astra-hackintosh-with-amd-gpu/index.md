@@ -89,7 +89,7 @@ The CPU cores, at least, are far beyond the number of cores (36) in the [M5 Ultr
   class="insert-image"
 >}}
 
-126 cores achieved [1.5 Teraflops on the CPU](https://github.com/geerlingguy/top500-benchmark/issues/104) (FP64) running my [top500 HPL benchmark](https://github.com/geerlingguy/top500-benchmark). That's not far off the [_1.6_ Teraflops](https://github.com/geerlingguy/top500-benchmark/issues/44) I get from all 128 cores in Linux. A single M3 Ultra I [tested last year](https://github.com/geerlingguy/top500-benchmark/issues/89) got up to 1.3 Tflops, but I haven't measured an M5 Ultra machine, so I'm not sure what Mac would hold the record for fastest FP64 performance on its CPU... It's funny how neither Linux nor [Windows](https://www.jeffgeerling.com/blog/2025/system76-built-fastest-windows-arm-pc/) are bothered by 100+ CPU cores, but the Mac requires some kernel hacking!
+126 cores achieved [1.6 Teraflops on the CPU](https://github.com/geerlingguy/top500-benchmark/issues/104) (FP64) running my [top500 HPL benchmark](https://github.com/geerlingguy/top500-benchmark). That's on par with what I get on all [128 cores in Linux](https://github.com/geerlingguy/top500-benchmark/issues/44). A single M3 Ultra I [tested last year](https://github.com/geerlingguy/top500-benchmark/issues/89) got up to 1.3 Tflops, but I haven't measured an M5 Ultra machine, so I'm not sure what Mac would hold the record for fastest FP64 performance on its CPU... It's funny how neither Linux nor [Windows](https://www.jeffgeerling.com/blog/2025/system76-built-fastest-windows-arm-pc/) are bothered by 100+ CPU cores, but the Mac requires some kernel hacking!
 
 ## CPU Benchmarks
 
