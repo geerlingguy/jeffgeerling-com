@@ -1,7 +1,7 @@
 ---
 date: '2026-12-24T09:00:00-06:00'
-tags: ['tag_here']
-title: 'I built an Arm Hackintosh with a Metal AMD GPU driver'
+tags: ['hackintosh', 'mac', 'arm', 'raspberry pi', 'youtube', 'video', 'pectin', 'malum', 'open source', 'windfall', 'gpu', 'system76', 'thelio astra', 'ampere']
+title: 'Arm Hackintosh with a Metal AMD GPU driver'
 slug: 'thelio-astra-hackintosh-with-amd-gpu'
 ---
 {{< figure
@@ -12,9 +12,11 @@ slug: 'thelio-astra-hackintosh-with-amd-gpu'
   class="insert-image"
 >}}
 
-This is a Mac. Well, actually it's a Thelio Astra running an Ampere Altra Max 128-core CPU... but it's booting macOS 27 natively.
+This is a Mac.
 
-And in the video I published on my YouTube channel today, I show it _and a Raspberry Pi 5_ booting macOS with custom Metal drivers for the VideoCore VII GPU built into the Pi 5's SoC, as well as a custom Metal AMD GPU driver that runs on Arm with full Compute and graphics acceleration!
+Well... it's actually a Thelio Astra running an Ampere Altra Max 128-core CPU... but it's [booting macOS 27 natively](https://github.com/geerlingguy/macos-on-ampere). It's the Mac Pro I always wanted: arm64 with UEFI, 8x DDR4 RAM slots, NVMe expansion, dual 25 Gbps SFP+ Ethernet[^sfp], and 128 lanes of PCIe.
+
+In the video I published on my YouTube channel today, I show it _and a Raspberry Pi 5_ booting macOS with custom Metal drivers for a variety of discrete AMD GPUs—as well as the Pi's own VideoCore VII GPU!
 
 With an AMD RX 580 on the Pi, I can beat the base model M4 Mac mini in token generation on models that fit in the 8 GB of VRAM on the card. And with an AMD RX 6700 XT in the Thelio Astra, I can [beat an M4 Pro in Metal compute](https://browser.geekbench.com/v7/gpu/compare/536071?baseline=534638) (as measured by Geekbench 7):
 
@@ -26,47 +28,70 @@ With an AMD RX 580 on the Pi, I can beat the base model M4 Mac mini in token gen
   class="insert-image"
 >}}
 
-TODO...
+Since posting this [teaser on Level 2 Jeff](https://www.youtube.com/watch?v=L3oUDz2OC5E), I've been working with the maintainers of [Pectin](https://github.com/Cosmo/pectin) and [Project Malum](https://github.com/Cam396/ProjectMalum) to get [Xcode and iPhone simulator working](https://x.com/camtheclarinet/status/2134862778464624873), 64 of 128 CPU cores on the Astra, 200k IOPS on an NVMe SSD, 120 Hz dual-display support on the Pi's GPU—even _Rosetta_ works (somewhat).
 
-And since I posted my first [teaser video](https://www.youtube.com/watch?v=L3oUDz2OC5E), we now have [Xcode and the iPhone simulator running](https://x.com/camtheclarinet/status/2134862778464624873), I got 64 of 128 CPU cores up for almost a teraflop of CPU, SSDs are faster, we have a buttery smooth 60 Hertz desktop, and even _Rosetta_ works, well, somewhat!
+It's not as smooth as Apple's own hardware, but if you like tinkering, Hackintosh 2.0 (Arm edition) is finally here: Apple's XNU kernel running bare metal on Arm systems without Apple Silicon.
 
-I mean, none of this is gonna be as nice as running it on Apple's own hardware, but if you like tinkering, the era of Hackintosh 2.0 is just beginning. And no, this isn't emulation, this is Apple's XNU kernel running natively on other Arm systems that don't have Apple Silicon.
-
-Before you try it though, there are plenty of caveats: none of this is supported by Apple, you have to turn off a lotta security protections to get it to work, and you won't get things like the Apple TV, Messages or Apple Music running—at least, not yet.
+There are plenty of caveats: none of this is supported by Apple, you have to turn off [SIP](https://support.apple.com/guide/security/system-integrity-protection-secb7ea06b49/web), and you won't get things like the Apple TV, Messages or Apple Music running—at least, not _yet_.
 
 <div class="yt-embed">
   <style>.embed-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; } .embed-container iframe, .embed-container object, .embed-container embed { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }</style><div class='embed-container'><iframe src='https://www.youtube.com/embed/0pWoH1fNruA' frameborder='0' allowfullscreen></iframe></div>
 </div>
 
-## What is it
-
-But how did I do this? Well, I found out about [Project Malum](https://github.com/Cam396/ProjectMalum) a couple weeks ago, but the only proof was this [one screenshot](https://x.com/camtheclarinet/status/2130188036940165432), showing a slightly broken desktop layout. But that was promising. I spent a couple days last week just getting that to work, and... well... it _worked_. But just like a lot of my early Pi GPU stuff, it was _really_ janky.
-
-But that same day, I found out about [Pectin](https://github.com/Cosmo/pectin), another project that was doing a lotta the same stuff, but focused more on polishing up Metal performance on the Pi's own GPU. _That_ got me a smoother desktop.
-
-But over the course of the past week we went from that to _this_, with pretty much everything usable, if a little slow sometimes. I mean, a Raspberry Pi only has four slow CPU cores. And it's not like the VideoCore GPU on here's a 5070.
-
-BUT, that's when I had two thoughts:
-
-First, the Thelio Astra has _128_ CPU cores in it. That's 32x more than a Pi, and _4x_ as many as the beefiest Mac Studio. Could I use all those cores and make the world's fastest not-Mac-Pro? And second, we have real PCI Express. Could I plug in an AMD GPU and get _it_ to accelerate things faster than the Pi's own chip?
-
-The answer to that is _yes_. And before I explain more about _how_ it works, let me show you.
-
 ## How well does it work?
 
-First of all, the UI is pretty smooth at this point. Some things are a little slow, like when I launch a heavier app, it takes a few bounces. It kinda reminds me of the early OS X days, when Steve Jobs would talk about how many bounces it took to launch, like, [Internet Explorer](https://youtu.be/6KJZLiic2F8?t=3564).
+Based on [@maccosmo's post](https://x.com/maccosmo/status/2135819393112383917), you'd think it's running silky smooth in all scenarios. (Below is just a preview.)
 
-[CLIP: IE]
+<div style="text-align: center;">
+<video style="max-width: 95%; width: 640px; height: auto;" autoplay loop muted>
+  <source src="./pectin-intro-video.mp4" type="video/mp4" />
+  Your browser does not support the video tag.
+</video>
+</div>
 
-But anyway, at least all the simpler apps, and even some heavier ones, work well. Safari loads most web pages without a hitch, and it's funny... some of the simplest things actually turned out to be the most complex, like Safari's URL bar would keep having weird issues because it's rendered differently than the rest of the UI.
+Much of the macOS UI _is_ pretty smooth at this point. But due to the anemic Arm cores used on both the Pi 5 and Thelio Astra, nothing is quite as 'snappy' as they are on Apple Silicon. Most apps launch slowly (the number of bounces remind me of the early OS X days, when Steve Jobs would talk about [how many bounces it took to launch Internet Explorer](https://youtu.be/6KJZLiic2F8?t=3564).
 
-Anyway, the process _getting_ to that point involved a lotta boots that looked like this, with colors blotchy and a lot of artifacts. And sometimes it would boot into some glitchy thing like this until the GPU was initialized.
+Also, the Pi can get a bit of a boost here; I only tested at default clocks, but the Pectin demo above was recorded on a Pi running at a _much_ higher CPU/GPU overclock.
 
-But I also wanted to see how fast I could go, on the Thelio Astra. It actually has _128_ CPU cores in it, which is almost four times as much as the beefiest Mac you could ever buy, the [M5 Ultra](https://www.apple.com/mac-studio/). In the course of trying to _use_ all the Astra's cores, I found out Apple has a hardcoded limit of 64 cores that's been there for years, and there was no way I could override it, because it touches code _everywhere_.
+Also, not everything is accelerated; we've run into bugs with Safari's Metal acceleration, so some parts of the UI still have to go through CPU rendering, and when that happens, it's noticeably sluggish. The included Weather app, especially, has been a struggle, though [we're making progress](https://github.com/Cosmo/pectin/pull/47).
 
-BUT, letting AI have at the code for a while, I did break through the VM-based 32 core limit Apple has. So I was able to get _half_ the CPU on this thing running.
+{{< figure
+  src="macos-janky-desktop-windows-ghosting.jpg"
+  alt="Janky desktop on macOS with ghosting windows"
+  width="700"
+  height="auto"
+  class="insert-image"
+>}}
 
-That got me 770 Gigaflops running my HPL test, under macOS on the Astra. Of course, if I boot into Linux, I can more get _twice_ that, 1.6 _Teraflops_. _Also_, the M3 Ultra I tested last year got up to 1.3, so it's not like this desktop's the fastest in the world... But it would be nice if Apple let me unleash _all_ the beast inside here. I mean, I could do it in Windows...
+A lot of the GPU testing I did resulted in screens like the above, where background windows were 'ghosting', corners of windows turned black, or bits of Glass UI effects would turn translucent. But throwing the errors and logs at Claude made short work of it.
+
+{{< figure
+  src="xcode-compiling-app-macos-thelio-astra.jpg"
+  alt="Xcode compiling an app on the Thelio Astra"
+  width="700"
+  height="auto"
+  class="insert-image"
+>}}
+
+After a week debugging a few hundred rendering issues, almost every app works flawlessly, even if a few still don't get Metal speedups. I was able to build my [BetterSystemSettings](https://github.com/geerlingguy/BetterSystemSettings) app in Xcode without issue.
+
+## 128 CPU Cores on a Mac?
+
+I also wanted to see if I could take advantage of all the Thelio Astra's 128 CPU cores and 512 GB of DDR4 ECC RAM.
+
+The CPU cores, at least, are far beyond the number of cores (36) in the [M5 Ultra](https://www.apple.com/mac-studio/). But I found out Apple has a [hardcoded limit](https://github.com/apple-oss-distributions/xnu/blob/xnu-12377.121.6/osfmk/arm/cpu_data_internal.h#L64) of 64 cores that's been there for years, and so far getting beyond that limit has been impossible.
+
+{{< figure
+  src="64-core-thelio-astra-macos-activity-monitor.jpg"
+  alt="64 Cores on a Mac on the Thelio Astra in Activity Monitor"
+  width="700"
+  height="auto"
+  class="insert-image"
+>}}
+
+64 cores still achieved [770 Gigaflops on the CPU](https://github.com/geerlingguy/top500-benchmark/issues/104) (FP64) running my [top500 HPL benchmark](https://github.com/geerlingguy/top500-benchmark). That's still a far cry from the [1.6 _Teraflops_](https://github.com/geerlingguy/top500-benchmark/issues/44) I get from all 128 cores in Linux. A single M3 Ultra I [tested last year](https://github.com/geerlingguy/top500-benchmark/issues/89) got up to 1.3 Tflops, and I haven't measured an M5 Ultra machine. But I wonder how fast we could go if Apple didn't have this artificial limit. After all, [Windows didn't](https://www.jeffgeerling.com/blog/2025/system76-built-fastest-windows-arm-pc/).
+
+## CPU Benchmarks
 
 {{< carousel >}}
 ![HPL Linpack Benchmark results](benchmarks/hpl-linpack.png)
@@ -76,62 +101,112 @@ That got me 770 Gigaflops running my HPL test, under macOS on the Astra. Of cour
 ![Cinebench 2026 Multi Thread Benchmark results](benchmarks/cinebench-2026-multi-thread.png)
 {{< /carousel >}}
 
-Anyway, I also ran Geekbench, Cinebench, and some NVMe benchmarks, and I'm showing you those numbers now. The key here isn't necessarily the raw performance—I mean, for the NVMe I was using an adapter that made it 4x slower. But it's more that I'm running benchmarks and getting workstation-class results, running macOS on a computer that was never built for it.
+I ran a variety of benchmarks to get a feel for the system. Individual CPU cores are not that impressive (only slightly faster than a Pi 5's A76 cores), but for highly parallel workloads, 64 Neoverse N1 cores bests all the lower end Apple Silicon SKUs.
 
-In fact, I'm pretty confident saying this is the first and probably _only_ Arm PC that's run Linux, macOS, _and_ Windows, booting natively with more than 36 CPU cores.
+## GPU Benchmarks
 
-Anyway, like I mentioned earlier, the maintainers of the two projects I've been pulling from, Pectin and Project Malum, are plugging away at tons of work, like Rosetta, Metal features, and other hardware support.
+The CPU is one thing, but the more fun part of running Ampere hardware for a Hackintosh is access to 128 lanes of PCIe Gen 4, on an ASRock Rack motherboard that exposes it all to me.
 
-## GPUs on Macs that aren't Macs
+Thunderbolt 5 only hits 120 Gbps for displays—PCIe tunneling maxes out at just 64 Gbps (PCIe Gen 4 x4). But the PCIe Gen 4 x16 slots on the Thelio Astra each hit **252 Gbps**. That means no matter how expensive your eGPU dock is, you won't get _nearly_ the same bandwidth. M-series chips, of course, have on-chip memory, so their built-in GPUs don't need that bus. But lower-end Apple Silicon memory speed is a far cry from modern GDDR6 and GDDR7 VRAM on newer discrete GPUs.
 
-But for _me_, the main thing I wanted to do is get a graphics card running on modern macOS, and not just running LLMs. I wanted full graphics performance.
+To harness the power of discrete AMD GPUs on macOS on Arm, now that I finally have a workstation with PCIe slots[^macpro], I vibecoded a native Arm Metal driver for AMD GPUs, and named it [Windfall](https://github.com/geerlingguy/windfall)[^windfall].
 
-Now back in the old days, with like G4s and G5s, Apple actually included ATI, Nvidia, or AMD graphics cards in their pro workstations. So macOS still has some support built in.
+Windfall works with either Pectin or Project Malum, and adds support for any Polaris-class card, at least in theory.
 
-Which meant, as long as I could work around the Raspberry Pi's PCI Express bus quirks, I could get an eGPU working.
+{{< figure
+  src="benchmarks/geekbench-7-metal.png"
+  alt="Geekbench 7 Metal Benchmarks"
+  width="700"
+  height="auto"
+  class="insert-image"
+>}}
 
-And I did. Now, the way I did this isn't ideal, because the Pi's main chip is definitely _not_ a desktop-class CPU. It can't do one thing that would really help, called 'cache snooping', which allows GPUs to access system RAM, and the CPU to access the GPU's VRAM almost directly.
+Geekbench has its flaws as a benchmarking tool, but it often uncovers bugs in GPU drivers and faults in accelerators like NEON on Arm. And this time was no exception—fixing just a few Metal driver bugs increased the score by an order of magnitude!
 
-Instead, the Pi has to kinda route things differently, _and_ do that with only one lane of PCI Express bandwidth.
+As you can see, the same GPU performs a bit worse on the Pi than the Astra, and that comes down to PCIe bandwidth. The Pi's single PCIe Gen 3 x1 lane (8 GT/s) can't keep up with the Astra's PCIe Gen 4 x16 (32 GT/s) for tests that require copies across the bus.
 
-But... after toying with it with AI for a few days, I got a full driver working. And not just working, but pretty much flawless, at least for things like running LLMs and rendering the desktop.
+I've already added support for some RDNA3-generation AMD GPUs, and will be testing RDNA4 GPUs with even higher bandwidth, so I expect to compete at least closer to the M3 Ultra at some point, in terms of raw Metal performance.
 
-Here are some of the numbers for AI workloads on macOS versus Linux, and the main thing you get with the bigger RX 580 is more memory bandwidth and more VRAM.
+And even on these older AMD GPUs, their memory bandwidth drastically increases LLM performance:
 
-_And_, this is the crazy part, you can actually run LLMs _faster_ on this mini Hackintosh setup than you can on a base model M4 Mac mini! Is it anywhere near as efficient? Not at all. And does it take up about 5x more space on my desk? Yes.
+{{< carousel >}}
+![Benchmark Results: Llama 3.2 1B prompt processing](benchmarks/llama-3-2-1b-prompt-processing.png)
+![Benchmark Results: Llama 3.2 1B text generation](benchmarks/llama-3-2-1b-text-generation.png)
+![Benchmark Results: Llama 3.2 3B prompt processing](benchmarks/llama-3-2-3b-prompt-processing.png)
+![Benchmark Results: Llama 3.2 3B text generation](benchmarks/llama-3-2-3b-text-generation.png)
+![Benchmark Results: Qwen4 35B A3B prompt processing](benchmarks/qwen4-35b-a3b-prompt-processing.png)
+![Benchmark Results: Qwen4 35B A3B text generation](benchmarks/qwen4-35b-a3b-text-generation.png)
+{{< /carousel >}}
 
-But, I mean... this is working! That's nuts!
+I ran a number of models with `llama-bench`, including the just-released Qwen4 35B A3B MoE model, and the results above show how more than just raw GPU/VRAM performance matters. On the Pi, it's starved PCIe bus cripples certain LLM layouts, when you can't fit _everything_ in the GPU's own VRAM.
 
-The next thing I was wondering is whether a system _without_ all those CPU limitations could do even better and well, yes. I spent some time swapping cards between the Thelio Astra and the Pi and came up with this.
+And the M3 Ultra (I haven't had a chance to test on an M5 Ultra, sorry) trounces these cards in prompt processing, ekes out a smaller victory for text generation.
 
-I call this AMD GPU driver 'Windfall', after apples that are blown off apple trees in the orchard. It works with either Pectin or Project Malum, and adds support for any Polaris-class card, at least in theory.
-
-On the Ampere, I was even able to run one of the newest local models, Qwen4 35B A3B, at 14 tokens per second, which is about twice as fast as I could get on the Altra Max's 64 cores.
-
-And initially I was having some GPU instability issues, where it would just die in the middle of a benchmark. I underclocked it, and that fixed the problem, but I really wanted to get the full performance, so I took out the RX 580 and repasted it, and that seemed to do the trick. I went from 54 to 63 tokens per second on Llama 3.2 3B, and didn't have any issues from then on.
-
-But even with fresh thermal paste, the RX 580's almost a decade old. Apple supported cards up to around the 6000-series in their Mac Pros. So... could we get one of _those_ running? We'll see. I have an RX 6700 XT I'll stick in here next.
+I was surprised to have llama.cpp working so easily with this driver. UI rendering bugs took _much_ more time to resolve than the few tweaks I had to make for accelerated compute.
 
 ## Remote Access
 
-The one thing that allowed this all to work so quickly was how I set up all this hardware so I could recover from almost any failure without touching anything. Even if I'm not in the studio!
+{{< figure
+  src="remote-access-setup-macos-raspberry-pi-egpu-dock.jpg"
+  alt="Remote access IP KVM setup with switches and Fingerbot for Raspberry Pi eGPU and macOS testing"
+  width="700"
+  height="auto"
+  class="insert-image"
+>}}
 
-Like one cool feature I didn't even know the JetKVM had is MCP integration for AI tools. You can just give your AI harness a token, and it can capture screenshots, control the keyboard and mouse, and there are permissions in case you _only_ want it observing and not controlling.
+I've always tried optimizing my hardware testing setups for easier remote access, and this time I finally took it all the way. Pictured above:
 
-And remember that thermal paste issue? On the Thelio Astra, it has a server motherboard, with a BMC that lets me remote reboot the whole system. But this GPU dock, for some reason, has to have the power button pushed to turn it back on if it breaks. I can't just control it with a smart switch or the Pi. So I put a _second_ IP KVM on here, this GLiNet Comet, and I paired it up with a fingerbot, whose sole purpose in life is to press the eGPU dock's power button.
+  1. Raspberry Pi 5 (with a [HackerGadgets M.2 HAT](https://hackergadgets.com/products/nvme-hat-2242), and an [M.2 to Oculink redriver](https://amzn.to/47yPrwP))
+  2. [GLiNet Comet KVM](https://link.amazon/B08lPgpMD) (necessary for controlling #4)
+  3. [JetKVM](https://jetkvm.com/jetkvm)
+  4. [GLiNet Fingerbot](https://link.amazon/B0hai2kiM) (to push the [Minisforum DEG1 eGPU dock](https://link.amazon/B0hHoG7Xu)'s power button)
+  5. [ThirdReality Zigbee Smart Outlets](https://link.amazon/B09qSoz8U) (for power monitoring and remote power control)
+  6. (Not indicated, under #5) [Raspberry Pi Debug Probe](https://www.raspberrypi.com/products/debug-probe/)
 
-It's wild what we can automate now!
+There are a couple things still lacking, but with this setup I can recover from almost _any_ failure scenario on the Pi or GPU, from anywhere[^vpn].
+
+The Thelio Astra is a lot easier owing to its built-in server BMC (Board Management Controller), which runs independent of the rest of the system, but I can replicate almost all that functionality with the gear above, for almost any hardware under test.
+
+I wish I could find a pre-built Fingerbot that just works with Home Assistant, because the GLiNet Comet isn't my favorite standalone IP KVM, but I used the JetKVM, plugged into the HDMI output on the eGPU, to remotely debug its output.
+
+{{< figure
+  src="claude-code-control-jetkvm-mcp-pi-macos.jpg"
+  alt="Claude Code remote controlling a JetKVM with MCP for macOS on Pi"
+  width="700"
+  height="auto"
+  class="insert-image"
+>}}
+
+The other _extremely_ useful feature was JetKVM's [built-in MCP server](https://jetkvm.com/agents). I could connect it directly to AI harnesses, and allow them fine-grained control over viewing or controlling the attached system, or even managing the JetKVM itself!
+
+Paired up with UART debugging via the Pi Debug Probe, Ethernet/SSH for most management, and a smart outlet I can power cycle in case of extreme failure, the only thing I _didn't_ have remote control over was the boot media. If the USB SSD running macOS failed, I'd have to swap it out. I just received a [potential solution](https://x.com/bretweber/status/2120868558779400484?Ki=53G2HSRx0EmoY2FgLQo&s=20)in the mail, so I'm excited to see if that fixes that final flaw.
 
 ## Is it useful? (Conclusion)
 
-Now I keep getting asked: why do this? What use is there for macOS on a Pi, or for this crazy Hackintosh workstation?
+I'm often asked: why do this? What use is there for macOS on a Pi, or a Hackintosh workstation?
 
-Well, it doesn't _have_ to be useful. For me, it scratches the itch of getting hardware working in ways it was never intended. Especially hardware that might be sitting on someone's shelf and could get new life! But really, for me, just the curiosity of how far we can go is what drives me. I thought it was especially funny, after having spent years getting GPUs running on a Raspberry Pi, that AI tools kept telling me it would take weeks or months to port AMD's driver to macOS. And in reality, it took about a week.
+It scratches an itch for me: getting hardware working in ways it was never intended, and then seeing how much performance I can squeeze out of it. Even better when it's older hardware that might get new life!
 
-But thinking more practically, there are two use cases where this setup might actually be useful: first, if you wanted some hardware isolation, and could run your CI workflow on a $175 Pi 5, then this could make sense for a little macOS cluster, if you don't wanna run used Mac minis. And second, if you wanted more than 36 Arm cores on a Mac, this is literally the only machine on the planet that's ever done that. At least, as far as I know. Who knows what Apple might be cooking up in their labs.
+More practically, there are two use cases I think this setup could be useful:
 
-Running Linux on these machines is easier, and might even be a little more efficient. But macOS does have more UI polish overall than any Linux distro. And it's surprisingly performant, probably owing to Apple's optimizations for efficiency.
+  1. Hardware-isolated macOS CI: I did most of my testing with a $175 8GB Pi 5 (I bought mine back when they were $80!), and for a tiny CI runner or app builder, that's not bad compared to a used M1 Mac mini (and much nicer than a new M4/M6!). It's obviously a lot slower, but speed isn't always everything.
+  2. If you want to experiment with 64 Arm cores and 128 lanes of PCIe on a Mac (I wish Apple still made Mac Pros like they used to...).
 
-In the end, I don't think a ton of people will build a Hackintosh like this. Especially with 8 and 16 Gig Pi 5s costing so much. But if you wanted to play with full PCI Express slots on a Mac without Thunderbolt in the way, or if you wanna build a 'custom Mac Pro'... the Hackintosh has returned.
+Running Linux on these machines is easier and probably more efficient. But macOS does have more UI polish than any Linux distro I've used.
 
-Until next time, I'm Jeff Geerling.
+I don't think a ton of people will build a Hackintosh like mine. But I still take joy in the return of the Hackintosh—this time on Arm.
+
+Resources:
+
+  - Pectin: https://github.com/Cosmo/pectin
+  - Project Malum: https://github.com/Cam396/ProjectMalum
+  - Windfall (AMD Metal Driver): https://github.com/geerlingguy/windfall
+  - macOS on Ampere: https://github.com/geerlingguy/macos-on-ampere
+
+[^sfp]: The NIC driving the SFP+ ports, I haven't tested yet... but as stated in my [Mac Studio Cluster post](/blog/2025/15-tb-vram-on-mac-studio-rdma-over-thunderbolt-5/), I hate that Apple doesn't have any 'professional' networking interconnects for their high-end workstations. RJ45 for 10 GbE and Thunderbolt with no cable retention don't cut it anymore!
+
+[^macpro]: I never could justify buying a Mac Pro with Apple Silicon, but if I can get time on one, I'd love to see if Windfall works on one!
+
+[^windfall]: Windfall: an apple or other fruit blown down from a tree or bush by the wind. Just like windfall apples can be repurposed into cider or feed, old GPUs can be repurposed for use running small LLMs or crazy experiments.
+
+[^vpn]: I have a private Wireguard VPN setup, and just recently added a 5G backup Internet connection on my OPNsense router. Outside of extended power outages, this setup is extremely robust.
