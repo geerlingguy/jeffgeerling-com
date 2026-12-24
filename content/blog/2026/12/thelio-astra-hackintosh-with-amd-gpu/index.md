@@ -14,7 +14,7 @@ slug: 'thelio-astra-hackintosh-with-amd-gpu'
 
 This is a Mac.
 
-Well... it's actually a Thelio Astra running an Ampere Altra Max 128-core CPU... but it's [booting macOS 27 natively](https://github.com/geerlingguy/macos-on-ampere). It's the Mac Pro I always wanted: arm64 with UEFI, 8x DDR4 RAM slots, NVMe expansion, dual 25 Gbps SFP28 Ethernet[^sfp], and 128 lanes of PCIe.
+Well... it's actually a Thelio Astra running an Ampere Altra Max 128-core CPU... but it's [booting macOS 27 natively](https://github.com/geerlingguy/macos-on-ampere). It's the Mac Pro I always wanted: arm64 with UEFI, 128 CPU cores (with a socketed CPU!), 8x DDR4 RAM slots, NVMe expansion, dual 25 Gbps SFP28 Ethernet[^sfp], and 128 lanes of PCIe.
 
 In the video I published on my YouTube channel today, I show it _and a Raspberry Pi 5_ booting macOS with custom Metal drivers for a variety of discrete AMD GPUs[^amd]—as well as Metal for the Pi's own VideoCore VII GPU!
 
@@ -28,7 +28,7 @@ An AMD RX 580 on the Pi beats the base model M4 Mac mini in token generation on 
   class="insert-image"
 >}}
 
-Since posting this [teaser on Level 2 Jeff](https://www.youtube.com/watch?v=L3oUDz2OC5E), I've been working with the maintainers of [Pectin](https://github.com/Cosmo/pectin) and [Project Malum](https://github.com/Cam396/ProjectMalum) to get [Xcode and the iPhone simulator working](https://x.com/camtheclarinet/status/2134862778464624873), 64 of 128 CPU cores on the Astra, 200k IOPS on an NVMe SSD, 120 Hz dual-display support on the Pi's GPU—even _Rosetta_ works (somewhat).
+Since posting this [teaser on Level 2 Jeff](https://www.youtube.com/watch?v=L3oUDz2OC5E), I've been working with the maintainers of [Pectin](https://github.com/Cosmo/pectin) and [Project Malum](https://github.com/Cam396/ProjectMalum) to get [Xcode and the iPhone simulator working](https://x.com/camtheclarinet/status/2134862778464624873), 126 of 128 CPU cores on the Astra, 200k IOPS on an NVMe SSD, 120 Hz dual-display support on the Pi's GPU—even _Rosetta_ works (somewhat).
 
 It's not as smooth as Apple's own hardware, but if you like tinkering, Hackintosh 2.0 (Arm edition) is finally here: Apple's XNU kernel running bare metal on Arm systems without Apple Silicon.
 
@@ -79,17 +79,17 @@ After a week debugging a few hundred rendering issues, almost every app works fl
 
 I also wanted to see if I could take advantage of all the Thelio Astra's 128 CPU cores and 512 GB of DDR4 ECC RAM.
 
-The CPU cores, at least, are far beyond the number of cores (36) in the [M5 Ultra](https://www.apple.com/mac-studio/). But I found out Apple has a [hardcoded limit](https://github.com/apple-oss-distributions/xnu/blob/xnu-12377.121.6/osfmk/arm/cpu_data_internal.h#L64) of 64 cores that's been there for years, and so far getting beyond that limit has been impossible.
+The CPU cores, at least, are far beyond the number of cores (36) in the [M5 Ultra](https://www.apple.com/mac-studio/). But I found out Apple has a [hardcoded limit](https://github.com/apple-oss-distributions/xnu/blob/xnu-12377.121.6/osfmk/arm/cpu_data_internal.h#L64) of 64 cores that's been there for years, and getting beyond that limit required a little XNU kernel hacking.
 
 {{< figure
-  src="64-core-thelio-astra-macos-activity-monitor.jpg"
-  alt="64 Cores on a Mac on the Thelio Astra in Activity Monitor"
+  src="126-core-thelio-astra-macos-activity-monitor.jpg"
+  alt="126 Cores on a Mac on the Thelio Astra in Activity Monitor"
   width="700"
   height="auto"
   class="insert-image"
 >}}
 
-64 cores still achieved [770 Gigaflops on the CPU](https://github.com/geerlingguy/top500-benchmark/issues/104) (FP64) running my [top500 HPL benchmark](https://github.com/geerlingguy/top500-benchmark). That's still a far cry from the [1.6 _Teraflops_](https://github.com/geerlingguy/top500-benchmark/issues/44) I get from all 128 cores in Linux. A single M3 Ultra I [tested last year](https://github.com/geerlingguy/top500-benchmark/issues/89) got up to 1.3 Tflops, and I haven't measured an M5 Ultra machine. But I wonder how fast we could go if Apple didn't have this artificial limit. After all, [Windows didn't](https://www.jeffgeerling.com/blog/2025/system76-built-fastest-windows-arm-pc/).
+126 cores achieved [1.5 Teraflops on the CPU](https://github.com/geerlingguy/top500-benchmark/issues/104) (FP64) running my [top500 HPL benchmark](https://github.com/geerlingguy/top500-benchmark). That's not far off the [_1.6_ Teraflops](https://github.com/geerlingguy/top500-benchmark/issues/44) I get from all 128 cores in Linux. A single M3 Ultra I [tested last year](https://github.com/geerlingguy/top500-benchmark/issues/89) got up to 1.3 Tflops, but I haven't measured an M5 Ultra machine, so I'm not sure what Mac would hold the record for fastest FP64 performance on its CPU... It's funny how neither Linux nor [Windows](https://www.jeffgeerling.com/blog/2025/system76-built-fastest-windows-arm-pc/) are bothered by 100+ CPU cores, but the Mac requires some kernel hacking!
 
 ## CPU Benchmarks
 
@@ -101,7 +101,7 @@ The CPU cores, at least, are far beyond the number of cores (36) in the [M5 Ultr
 ![Cinebench 2026 Multi Thread Benchmark results](benchmarks/cinebench-2026-multi-thread.png)
 {{< /carousel >}}
 
-I ran a variety of benchmarks to get a feel for the system. Individual CPU cores are not that impressive (only slightly faster than a Pi 5's A76 cores), but for highly parallel workloads, 64 Neoverse N1 cores best all the lower-end Apple Silicon SKUs.
+I ran a variety of benchmarks to get a feel for the system. Individual CPU cores are not that impressive (only slightly faster than a Pi 5's A76 cores), but for highly parallel workloads, 64-126 Neoverse N1 cores best all the lower-end Apple Silicon SKUs, and are neck in neck with 32-36 of the fastest Apple Silicon cores.
 
 ## GPU Benchmarks
 
@@ -190,7 +190,7 @@ It scratches an itch for me: getting hardware working in ways it was never inten
 More practically, there are two use cases where I think this setup could be useful:
 
   1. Hardware-isolated macOS CI: I did most of my testing with a $175 8GB Pi 5 (I bought mine back when they were $80!), and for a tiny CI runner or app builder, that's not bad compared to a used M1 Mac mini (and much nicer than a new M4/M6!). It's obviously a lot slower, but speed isn't always everything.
-  2. Experimenting with 64 Arm cores and 128 lanes of PCIe on a Mac (I wish Apple still made Mac Pros like they used to...).
+  2. Experimenting with 126 Arm cores and 128 lanes of PCIe on a Mac (I wish Apple still made Mac Pros like they used to...).
 
 Running Linux on these machines is easier and probably more efficient. But macOS does have more UI polish than any Linux distro I've used.
 
