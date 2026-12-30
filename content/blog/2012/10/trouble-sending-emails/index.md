@@ -19,7 +19,7 @@ aliases:
 
 Email is hard. In fact, it's so hard that I probably have five or so blog posts half-written on this blog that I've abandoned simply because I don't think I could distill them down into something worthy of posting (I like being able to explain things understandably or not at all!).
 
-I don't think there's anyone involved in administering a domain name and email who hasn't gotten burned by SPF (TXT) records at least once. <a href="https://intodns.ai/learn/spf-record-syntax">Here's a good overview of how to build a proper SPF record for your domain</a>. SPF records are used by many (if not most) ISPs these days to evaluate whether an email is coming from a particular domain or not.
+I don't think there's anyone involved in administering a domain name and email who hasn't gotten burned by SPF (TXT) records at least once. <a href="http://www.open-spf.org/SPF_Record_Syntax/">Here's a good overview of how to build a proper SPF record for your domain</a>. SPF records are used by many (if not most) ISPs these days to evaluate whether an email is coming from a particular domain or not.
 
 Email providers like Google, Apple, Hotmail, etc. will evaluate every email they receive against your domain name's (<em>example.com</em>) SPF record, and if the email didn't originate from the IP address specified, or doesn't match up to any other SPF parameters, the email will be silently deleted. And this will cause you to pull your hair out.
 
