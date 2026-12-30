@@ -36,7 +36,7 @@ The first test of sleep didn't go so well. I selected 'Sleep' from the Apple men
   class="insert-image"
 >}}
 
-The problem is—especially on my Pi with multiple USB peripherals and an eGPU off the PCIe bus—the CPU is only one part of the power draw, and that's basically the only thing being put in idle.
+The problem is—especially on my Pi with multiple USB peripherals and an eGPU off the PCIe bus—the CPU is only one part of the power draw, and that's basically the only thing being put in idle. I did find a [bug](https://github.com/Cosmo/pectin/pull/93) that held CPU0 at 100% utilization during sleep. Even with that fixed, though, power draw is still about the same as idle.
 
 Unlike the Pi's [Suspend-to-RAM](/blog/2026/pi-5-suspend-to-ram/) mode, Pectin's sleep is more like a 'light nap', and in my case, it doesn't even save power—except in the case of an external monitor going into its powersave mode. But that can be done by having the screen go blank after a while, without any sleep mode.
 
