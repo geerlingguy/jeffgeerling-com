@@ -32,7 +32,7 @@ With all the defaults, I was informed that none of the site users were receiving
   2. Open up the raw source of the email message (which may be in your junk mailbox) to find the `Received` headers in the email, which will indicate whether Gmail, iCloud, etc. think it's junk.
   3. Realize you didn't set up an SPF `TXT` record for the domain in question.
     1. Simple format for a single server with both IPv4 and IPv6 addresses: `v=spf1 a mx ip4:168.235.99.48 ip6:2604:180:2:25d:4:3:2:1 -all`
-    2. Read more about the [SPF record syntax](http://www.openspf.org/SPF_Record_Syntax).
+    2. Read more about the [SPF record syntax](https://intodns.ai/learn/spf-record-syntax).
   4. Realize you didn't set up IPv6 DNS records for the domain in question.
     1. In my case, the server had both IPv4 and IPv6 configured locally, but I had only added an A record for the IPv4 address. I had to login to Name.com and add an AAAA record with the server's advertised IPv6 address, since that's what Exim was defaulting to when sending email.
   5. Once you have your TXT and AAAA records configured, test the response with:
