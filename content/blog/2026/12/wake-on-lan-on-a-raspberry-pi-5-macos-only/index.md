@@ -1,5 +1,5 @@
 ---
-date: '2026-12-30T12:00:00-06:00'
+date: '2026-12-31T09:30:00-06:00'
 tags: ['wake on lan', 'raspberry pi', 'pi 5', 'pectin', 'macos', 'mac']
 title: 'Wake-on-LAN on a Raspberry Pi 5 (macOS only)'
 slug: 'wake-on-lan-on-a-raspberry-pi-5-macos-only'
@@ -20,9 +20,9 @@ The Raspberry Pi 5's RP1 chip can be powered even when the main SoC is powered d
 
 Unfortunately, even though a [pin exists to wake the BCM2712 from RP1 GPIO47 (`2712_WAKE`)](https://raw.githubusercontent.com/raspberrypi/linux/rpi-6.12.y/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dts), it looks like firmware support is needed for that pin to do anything[^firmware].
 
-Over on the Pi forums, [cleverca22 suggested a workaround for WoL support](https://forums.raspberrypi.com/viewtopic.php?t=361644#p2189471), and it looks like that's precisely [what Pectin did](https://github.com/Cosmo/pectin/commit/9e59229e0e581b87b4129e996f64ad2cf053a4de). Basically, leave the power-hungry BCM2712 powered up, but in idle, and wake it over PCIe instead of the `2712_WAKE` pin.
+Over on the Pi forums, [cleverca22 suggested a workaround for WoL support](https://forums.raspberrypi.com/viewtopic.php?t=361644#p2189471), and that's precisely [what Pectin did](https://github.com/Cosmo/pectin/commit/9e59229e0e581b87b4129e996f64ad2cf053a4de). Basically, leave the power-hungry BCM2712 powered up, but in idle, and wake it over PCIe instead of the `2712_WAKE` pin.
 
-Raspberry Pi never implemented WoL in Pi OS (you can check with `ethtool eth0 | grep Wake-on`), but Pectin has, and so I'm testing it.
+Raspberry Pi never implemented WoL in Pi OS (you can check with `ethtool eth0 | grep Wake-on`), but Pectin has, so I'm testing it.
 
 ## Testing Sleep
 
@@ -36,11 +36,11 @@ The first test of sleep didn't go so well. I selected 'Sleep' from the Apple men
   class="insert-image"
 >}}
 
-The problem is—especially on my Pi with multiple USB peripherals and an eGPU off the PCIe bus—the CPU is only one part of the power draw, and that's basically the only thing being put in idle. I did find a [bug](https://github.com/Cosmo/pectin/pull/93) that held CPU0 at 100% utilization during sleep. Even with that fixed, though, power draw is still about the same as idle.
+The problem is—especially on my Pi with multiple USB peripherals and an eGPU off the PCIe bus—the CPU is only one part of the power draw, and that's basically the only thing being put in idle. I did find a [bug](https://github.com/Cosmo/pectin/pull/93) that held CPU0 at 100% utilization during sleep. And with a couple more fixes from cosmo, Pectin shaves off about 0.5W compared to idle.
 
-Unlike the Pi's [Suspend-to-RAM](/blog/2026/pi-5-suspend-to-ram/) mode, Pectin's sleep is more like a 'light nap', and in my case, it doesn't even save power—except in the case of an external monitor going into its powersave mode. But that can be done by having the screen go blank after a while, without any sleep mode.
+Unlike the Pi's [Suspend-to-RAM](/blog/2026/pi-5-suspend-to-ram/) mode, Pectin's sleep is more like a 'light nap', and in my case, it doesn't save much power—except in the case of an external monitor going into its powersave mode. But that can be done by having the screen go blank after a while, _without_ sleep.
 
-However, assuming we could get better sleep mode performance, I wanted to test the headline feature: Wake-on-LAN.
+However, I was more interested in the headline feature: Wake-on-LAN.
 
 ## Testing Wake-on-LAN
 
