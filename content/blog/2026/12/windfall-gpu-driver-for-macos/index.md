@@ -93,7 +93,7 @@ Here are the current features of Windfall:
   - Multiple display output and mirroring
   - Multi-GPU speedups for LLMs (e.g. increase VRAM pool and prefill speed for llama.cpp by adding an eGPU)
   - Sound over DisplayPort/HDMI to attached monitors
-  - Metal and ray-tracing acceleration for games and apps (e.g. vkQuake, Blender)
+  - Metal and ray-tracing acceleration for games and apps (e.g. vkQuake, Godot, Blender)
   - Validated on Apple Silicon (M4 mini), Pi 5, and Ampere Altra Max arm64 computers
 
 {{< figure
@@ -107,6 +107,8 @@ Here are the current features of Windfall:
 There's more, too, but those are the headline features. My goal was to see if I could get Metal compute working on these cards, but it kinda ballooned out from there.
 
 ## Performance
+
+TODO: Better Blender?
 
 {{< figure
   src="blender-rtx-a4000-window.jpg"
