@@ -1,5 +1,5 @@
 ---
-date: '2026-12-31T02:40:00-06:00'
+date: '2026-12-31T14:40:00-06:00'
 tags: ['windfall', 'amd', 'nvidia', 'apple', 'mac', 'macos', 'arm64', 'raspberry pi', 'pi 5', 'system76', 'ampere', 'driver', 'pcie', 'gpu']
 title: 'Windfall: AMD and Nvidia GPU Driver for Apple Silicon'
 slug: 'windfall-gpu-driver-for-macos'
